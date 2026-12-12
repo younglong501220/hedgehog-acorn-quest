@@ -1,105 +1,83 @@
 import React from 'react';
 
-export type TotoroAbility = 'Normal' | 'Fly' | 'Catbus' | 'Umbrella';
+export type HeroAbility = 'Normal' | 'Fly' | 'Express' | 'Umbrella';
 
-interface BigTotoroProps {
+interface BigGuardianProps {
   roaring?: boolean;
 }
 
-export const BigTotoro: React.FC<BigTotoroProps> = ({ roaring = false }) => (
+/** Grandpa Hoo: the giant owl guardian of the old camphor tree */
+export const BigGuardian: React.FC<BigGuardianProps> = ({ roaring = false }) => (
   <div className="w-full h-full relative select-none">
     <svg viewBox="0 0 200 240" width="100%" height="100%">
-      {/* Ears */}
-      <ellipse cx="65" cy="40" rx="15" ry="38" fill="#6d797c" stroke="#485356" strokeWidth="2.5" />
-      <ellipse cx="135" cy="40" rx="15" ry="38" fill="#6d797c" stroke="#485356" strokeWidth="2.5" />
-
-      {/* Main Body */}
-      <ellipse cx="100" cy="142" rx="78" ry="92" fill="#758285" stroke="#485356" strokeWidth="3" />
-
-      {/* Belly */}
-      <ellipse cx="100" cy="155" rx="58" ry="72" fill="#f6eedb" stroke="#e0d5be" strokeWidth="2" />
-
-      {/* Chest Chevrons */}
-      <path d="M80,122 L90,131 L100,122" stroke="#6d797c" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M105,122 L115,131 L125,122" stroke="#6d797c" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M68,142 L78,151 L88,142" stroke="#6d797c" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M112,142 L122,151 L132,142" stroke="#6d797c" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M90,142 L100,151 L110,142" stroke="#6d797c" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-
-      {/* Eyes */}
-      <circle cx="72" cy="92" r="10" fill="#ffffff" stroke="#485356" strokeWidth="1.5" />
-      <circle cx={roaring ? 73 : 71} cy="92" r="5" fill="#151b1d" />
-      <circle cx="70" cy="90" r="1.8" fill="#ffffff" />
-
-      <circle cx="128" cy="92" r="10" fill="#ffffff" stroke="#485356" strokeWidth="1.5" />
-      <circle cx={roaring ? 127 : 129} cy="92" r="5" fill="#151b1d" />
-      <circle cx="127" cy="90" r="1.8" fill="#ffffff" />
-
-      {/* Nose */}
-      <polygon points="95,99 105,99 100,105" fill="#2d2b2c" />
-
-      {/* Mouth */}
-      {roaring ? (
-        <g>
-          {/* Wide open roaring mouth */}
-          <path d="M72,108 Q100,138 128,108 Z" fill="#2a1215" stroke="#485356" strokeWidth="2.5" />
-          {/* Teeth */}
-          <path d="M76,109 L79,115 L82,109 L85,115 L88,109 L91,115 L94,109 L97,115 L100,109 L103,115 L106,109 L109,115 L112,109 L115,115 L118,109 L121,115 L124,109" stroke="#ffffff" strokeWidth="3" fill="none" strokeLinecap="round" />
-        </g>
-      ) : (
-        <path d="M90,108 Q100,113 110,108" stroke="#333" strokeWidth="2" fill="none" strokeLinecap="round" />
-      )}
-
-      {/* Whiskers */}
-      <line x1="28" y1="96" x2="62" y2="99" stroke="#222" strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="28" y1="108" x2="62" y2="106" stroke="#222" strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="138" y1="99" x2="172" y2="96" stroke="#222" strokeWidth="2.5" strokeLinecap="round" />
-      <line x1="138" y1="106" x2="172" y2="108" stroke="#222" strokeWidth="2.5" strokeLinecap="round" />
-
-      {/* Green Lotus / Camphor Leaf on Head */}
-      <g transform="translate(100, 38)">
-        <ellipse cx="0" cy="0" rx="26" ry="9" fill="#4fa756" stroke="#2c6932" strokeWidth="2" />
-        <line x1="-20" y1="0" x2="20" y2="0" stroke="#2c6932" strokeWidth="1.5" />
-        <path d="M0,0 Q-4,-12 -12,-16" stroke="#2c6932" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      {/* Wings (spread when hooting) */}
+      <path d={roaring ? 'M30,120 Q-10,80 8,40 Q40,70 52,110 Z' : 'M38,120 Q20,160 40,205 Q55,170 56,125 Z'} fill="#7a5a3a" stroke="#4e3620" strokeWidth="3" />
+      <path d={roaring ? 'M170,120 Q210,80 192,40 Q160,70 148,110 Z' : 'M162,120 Q180,160 160,205 Q145,170 144,125 Z'} fill="#7a5a3a" stroke="#4e3620" strokeWidth="3" />
+      {/* Ear tufts */}
+      <path d="M58,52 L46,14 L80,40 Z" fill="#8b6a48" stroke="#4e3620" strokeWidth="2.5" />
+      <path d="M142,52 L154,14 L120,40 Z" fill="#8b6a48" stroke="#4e3620" strokeWidth="2.5" />
+      {/* Body */}
+      <ellipse cx="100" cy="135" rx="70" ry="95" fill="#9a7650" stroke="#4e3620" strokeWidth="3" />
+      {/* Speckled chest */}
+      <ellipse cx="100" cy="160" rx="48" ry="62" fill="#efe2c4" />
+      <g fill="#b79468">
+        <path d="M80,130 q5,6 10,0" /><path d="M105,130 q5,6 10,0" /><path d="M90,150 q5,6 10,0" />
+        <path d="M70,170 q5,6 10,0" /><path d="M115,170 q5,6 10,0" /><path d="M95,190 q5,6 10,0" />
       </g>
+      {/* Face disc */}
+      <ellipse cx="78" cy="88" rx="26" ry="24" fill="#d9c29a" />
+      <ellipse cx="122" cy="88" rx="26" ry="24" fill="#d9c29a" />
+      {/* Big amber eyes */}
+      <circle cx="78" cy="88" r="15" fill="#f5b938" stroke="#4e3620" strokeWidth="2" />
+      <circle cx="122" cy="88" r="15" fill="#f5b938" stroke="#4e3620" strokeWidth="2" />
+      <circle cx="78" cy="88" r="7" fill="#1c1410" />
+      <circle cx="122" cy="88" r="7" fill="#1c1410" />
+      <circle cx="75" cy="85" r="2.5" fill="#ffffff" />
+      <circle cx="119" cy="85" r="2.5" fill="#ffffff" />
+      {/* Beak */}
+      <path d={roaring ? 'M92,104 L108,104 L100,128 Z' : 'M93,104 L107,104 L100,120 Z'} fill="#e9a23b" stroke="#8a5a14" strokeWidth="2" />
+      {/* Feet on branch */}
+      <rect x="40" y="222" width="120" height="10" rx="5" fill="#5b3f22" />
+      <g fill="#e9a23b"><circle cx="80" cy="222" r="6" /><circle cx="120" cy="222" r="6" /></g>
     </svg>
   </div>
 );
 
-interface PlayerMediumTotoroProps {
-  ability: TotoroAbility;
+interface PlayerHeroProps {
+  ability: HeroAbility;
 }
 
-export const PlayerMediumTotoro: React.FC<PlayerMediumTotoroProps> = ({ ability }) => {
+/** Kuri the little hedgehog, the player character */
+const Hedgehog: React.FC<{ x?: number; y?: number; scale?: number }> = ({ x = 0, y = 0, scale = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${scale})`}>
+    {/* Spines */}
+    <path d="M14,70 L6,52 L22,58 L18,38 L34,48 L36,28 L50,42 L58,24 L66,42 L80,30 L80,50 L96,44 L90,62 L104,62 L94,76 Z" fill="#7b5b3f" stroke="#4a331f" strokeWidth="2.5" strokeLinejoin="round" />
+    {/* Body */}
+    <ellipse cx="58" cy="84" rx="42" ry="38" fill="#8c6a4a" stroke="#4a331f" strokeWidth="2.5" />
+    {/* Face & belly */}
+    <ellipse cx="58" cy="96" rx="28" ry="26" fill="#f6e4c8" />
+    <circle cx="47" cy="84" r="4.5" fill="#1d1510" />
+    <circle cx="69" cy="84" r="4.5" fill="#1d1510" />
+    <circle cx="45.5" cy="82.5" r="1.4" fill="#ffffff" />
+    <circle cx="67.5" cy="82.5" r="1.4" fill="#ffffff" />
+    <ellipse cx="58" cy="95" rx="5" ry="4" fill="#3a2418" />
+    <ellipse cx="40" cy="96" rx="5" ry="3" fill="#f4a3a3" opacity="0.8" />
+    <ellipse cx="76" cy="96" rx="5" ry="3" fill="#f4a3a3" opacity="0.8" />
+    <path d="M52,104 Q58,109 64,104" stroke="#3a2418" strokeWidth="2" fill="none" strokeLinecap="round" />
+    {/* Feet */}
+    <ellipse cx="42" cy="122" rx="9" ry="5" fill="#5e4430" />
+    <ellipse cx="74" cy="122" rx="9" ry="5" fill="#5e4430" />
+  </g>
+);
+
+export const PlayerHero: React.FC<PlayerHeroProps> = ({ ability }) => {
   if (ability === 'Normal') {
     return (
       <svg viewBox="0 0 120 140" width="100%" height="100%" className="drop-shadow-md">
-        {/* Blue Medium Totoro Body */}
-        <ellipse cx="40" cy="24" rx="8" ry="22" fill="#3b72a2" stroke="#224c70" strokeWidth="2.5" />
-        <ellipse cx="76" cy="24" rx="8" ry="22" fill="#3b72a2" stroke="#224c70" strokeWidth="2.5" />
-        <ellipse cx="58" cy="80" rx="44" ry="50" fill="#407cb0" stroke="#224c70" strokeWidth="2.5" />
-
-        {/* White Belly */}
-        <ellipse cx="58" cy="90" rx="30" ry="36" fill="#ffffff" />
-        {/* Chest Chevrons */}
-        <path d="M46,76 L52,82 L58,76 M60,76 L66,82 L72,76" stroke="#407cb0" strokeWidth="3" fill="none" strokeLinecap="round" />
-        <path d="M53,92 L59,98 L65,92" stroke="#407cb0" strokeWidth="3" fill="none" strokeLinecap="round" />
-
-        {/* Eyes */}
-        <circle cx="45" cy="54" r="7.5" fill="#ffffff" stroke="#224c70" strokeWidth="1.5" />
-        <circle cx="46" cy="54" r="3.8" fill="#151d24" />
-        <circle cx="44.5" cy="52.5" r="1.2" fill="#ffffff" />
-
-        <circle cx="71" cy="54" r="7.5" fill="#ffffff" stroke="#224c70" strokeWidth="1.5" />
-        <circle cx="70" cy="54" r="3.8" fill="#151d24" />
-        <circle cx="68.5" cy="52.5" r="1.2" fill="#ffffff" />
-
-        <circle cx="58" cy="58" r="3.5" fill="#1d303f" />
-
-        {/* Sack of Acorns slung over shoulder */}
-        <ellipse cx="90" cy="88" rx="16" ry="19" fill="#e8dcbf" stroke="#aa9369" strokeWidth="2.5" />
-        <line x1="68" y1="70" x2="88" y2="82" stroke="#aa9369" strokeWidth="3.5" strokeLinecap="round" />
-        <circle cx="94" cy="74" r="3" fill="#8c5826" />
+        <Hedgehog />
+        {/* Sack of acorns */}
+        <ellipse cx="98" cy="92" rx="15" ry="18" fill="#e8dcbf" stroke="#aa9369" strokeWidth="2.5" />
+        <circle cx="100" cy="78" r="3" fill="#8c5826" />
       </svg>
     );
   }
@@ -107,169 +85,90 @@ export const PlayerMediumTotoro: React.FC<PlayerMediumTotoroProps> = ({ ability 
   if (ability === 'Fly') {
     return (
       <svg viewBox="0 0 130 160" width="100%" height="100%" className="drop-shadow-lg">
-        {/* Wind swirls */}
-        <ellipse cx="65" cy="145" rx="55" ry="8" fill="none" stroke="#6cd6f0" strokeWidth="3" strokeDasharray="12,6" opacity="0.8" />
-        <ellipse cx="65" cy="135" rx="40" ry="6" fill="none" stroke="#baeaf7" strokeWidth="2.5" opacity="0.9" />
-
-        {/* Spinning Top (陀螺) */}
-        <g transform="translate(15, 110)">
-          <polygon points="50,0 20,20 80,20" fill="#d9412f" stroke="#78180c" strokeWidth="2" />
-          <ellipse cx="50" cy="20" rx="32" ry="9" fill="#f5af28" stroke="#8a2012" strokeWidth="2" />
-          <line x1="50" y1="20" x2="50" y2="34" stroke="#78180c" strokeWidth="3.5" strokeLinecap="round" />
-        </g>
-
-        {/* Totoro Riding On Top */}
-        <g transform="translate(7, -8)">
-          <ellipse cx="40" cy="26" rx="8" ry="20" fill="#3b72a2" />
-          <ellipse cx="76" cy="26" rx="8" ry="20" fill="#3b72a2" />
-          <ellipse cx="58" cy="76" rx="42" ry="46" fill="#407cb0" />
-          <ellipse cx="58" cy="84" rx="28" ry="32" fill="#ffffff" />
-          <circle cx="45" cy="52" r="7" fill="#fff" />
-          <circle cx="45" cy="52" r="3.5" fill="#111" />
-          <circle cx="71" cy="52" r="7" fill="#fff" />
-          <circle cx="71" cy="52" r="3.5" fill="#111" />
-          {/* Excited Open Mouth */}
-          <ellipse cx="58" cy="64" rx="6.5" ry="5.5" fill="#a42828" stroke="#681616" strokeWidth="1.5" />
-        </g>
+        {/* Spinning maple-seed wings held overhead */}
+        <line x1="65" y1="40" x2="65" y2="10" stroke="#6b4423" strokeWidth="3" />
+        <path d="M65,10 Q30,0 10,16 Q40,20 65,12 Z" fill="#e26d2b" stroke="#9a3f12" strokeWidth="2" />
+        <path d="M65,10 Q100,0 120,16 Q90,20 65,12 Z" fill="#f08a3c" stroke="#9a3f12" strokeWidth="2" />
+        <circle cx="65" cy="10" r="5" fill="#7a3a12" />
+        <Hedgehog x={7} y={24} />
+        <path d="M20,150 Q30,140 40,150 M90,150 Q100,140 110,150" stroke="#a5d8ff" strokeWidth="2.5" fill="none" />
       </svg>
     );
   }
 
-  if (ability === 'Catbus') {
+  if (ability === 'Express') {
     return (
-      <svg viewBox="0 0 170 130" width="100%" height="100%" className="drop-shadow-xl">
-        {/* Catbus Body */}
-        <rect x="25" y="32" width="112" height="62" rx="26" fill="#e08e2f" stroke="#7d3e0c" strokeWidth="3.5" />
-        {/* Windows with Totoro inside */}
-        <rect x="42" y="42" width="24" height="24" rx="6" fill="#fff5b8" stroke="#7d3e0c" strokeWidth="2" />
-        <circle cx="54" cy="55" r="9" fill="#407cb0" />
-        <rect x="76" y="42" width="24" height="24" rx="6" fill="#fff5b8" stroke="#7d3e0c" strokeWidth="2" />
-
-        {/* Glowing Head of Catbus */}
-        <ellipse cx="140" cy="56" rx="22" ry="24" fill="#e89838" stroke="#7d3e0c" strokeWidth="3" />
-        {/* Big Yellow Eyes */}
-        <circle cx="134" cy="48" r="8" fill="#fff733" stroke="#874709" strokeWidth="1.5" />
-        <circle cx="135" cy="48" r="3.5" fill="#000" />
-        <circle cx="150" cy="48" r="8" fill="#fff733" stroke="#874709" strokeWidth="1.5" />
-        <circle cx="149" cy="48" r="3.5" fill="#000" />
-
-        {/* Grinning Teeth */}
-        <path d="M126,62 Q142,78 158,62 Z" fill="#ffffff" stroke="#5c2b00" strokeWidth="2" />
-        <line x1="134" y1="64" x2="134" y2="70" stroke="#5c2b00" strokeWidth="1.5" />
-        <line x1="142" y1="65" x2="142" y2="73" stroke="#5c2b00" strokeWidth="1.5" />
-        <line x1="150" y1="64" x2="150" y2="70" stroke="#5c2b00" strokeWidth="1.5" />
-
-        {/* Destination Sign: 塚森 (Tsukamori) */}
-        <rect x="85" y="24" width="28" height="12" rx="3" fill="#cf432b" stroke="#78180c" strokeWidth="1.5" />
-        <text x="99" y="33" fontSize="8" fontWeight="900" fill="#fff" textAnchor="middle" fontFamily="sans-serif">
-          塚森
-        </text>
-
-        {/* Running Paws (6 pairs / 12 legs vibe) */}
-        <ellipse cx="36" cy="98" rx="8" ry="14" fill="#bf6a15" stroke="#7d3e0c" strokeWidth="2" transform="rotate(35 36 98)" />
-        <ellipse cx="62" cy="98" rx="8" ry="14" fill="#bf6a15" stroke="#7d3e0c" strokeWidth="2" transform="rotate(-20 62 98)" />
-        <ellipse cx="88" cy="98" rx="8" ry="14" fill="#bf6a15" stroke="#7d3e0c" strokeWidth="2" transform="rotate(35 88 98)" />
-        <ellipse cx="114" cy="98" rx="8" ry="14" fill="#bf6a15" stroke="#7d3e0c" strokeWidth="2" transform="rotate(-25 114 98)" />
+      <svg viewBox="0 0 220 140" width="100%" height="100%" className="drop-shadow-lg">
+        {/* Giant flying squirrel gliding, Kuri riding on its back */}
+        <path d="M20,70 Q60,30 110,40 Q160,30 200,70 Q160,95 110,90 Q60,95 20,70 Z" fill="#b98552" stroke="#6b4423" strokeWidth="3" />
+        <ellipse cx="110" cy="72" rx="40" ry="20" fill="#f1dfc0" />
+        <circle cx="196" cy="62" r="16" fill="#b98552" stroke="#6b4423" strokeWidth="2.5" />
+        <path d="M188,48 L192,36 L200,48 Z" fill="#b98552" stroke="#6b4423" strokeWidth="2" />
+        <circle cx="200" cy="60" r="3.5" fill="#1d1510" />
+        <circle cx="211" cy="66" r="2.5" fill="#3a2418" />
+        <path d="M20,70 Q-5,60 4,40 Q14,58 30,62" fill="#b98552" stroke="#6b4423" strokeWidth="2.5" />
+        <Hedgehog x={70} y={-30} scale={0.6} />
+        <path d="M30,110 L60,105 M40,122 L80,116" stroke="#a5d8ff" strokeWidth="3" strokeLinecap="round" />
       </svg>
     );
   }
 
-  // Umbrella State
+  // Umbrella state: holding a big lotus leaf in the rain
   return (
-    <svg viewBox="0 0 120 150" width="100%" height="100%" className="drop-shadow-lg">
-      {/* Black Umbrella Overhead */}
-      <g transform="translate(10, 2)">
-        <path d="M12,42 Q56,-8 100,42 Q56,28 12,42 Z" fill="#242b32" stroke="#12161b" strokeWidth="3" />
-        {/* Umbrella ribs */}
-        <path d="M56,8 L56,42 M32,24 Q44,34 56,42 M80,24 Q68,34 56,42" stroke="#37414d" strokeWidth="1.5" fill="none" />
-        {/* Pole and Curved Handle */}
-        <line x1="56" y1="12" x2="56" y2="95" stroke="#5c3f25" strokeWidth="4.5" />
-        <path d="M56,95 Q56,108 46,108 Q36,108 36,98" stroke="#5c3f25" strokeWidth="4" fill="none" strokeLinecap="round" />
-        {/* Water drops bouncing off */}
-        <circle cx="20" cy="45" r="2.5" fill="#88d8ed" />
-        <circle cx="92" cy="44" r="2.5" fill="#88d8ed" />
-      </g>
-
-      {/* Totoro Holding Umbrella */}
-      <g transform="translate(5, 24)">
-        <ellipse cx="56" cy="76" rx="40" ry="46" fill="#407cb0" stroke="#224c70" strokeWidth="2.5" />
-        <ellipse cx="56" cy="85" rx="27" ry="32" fill="#ffffff" />
-        <circle cx="44" cy="53" r="7" fill="#ffffff" />
-        <circle cx="44" cy="53" r="3.5" fill="#111" />
-        <circle cx="68" cy="53" r="7" fill="#ffffff" />
-        <circle cx="68" cy="53" r="3.5" fill="#111" />
-        <circle cx="56" cy="58" r="3.5" fill="#1d303f" />
+    <svg viewBox="0 0 130 170" width="100%" height="100%" className="drop-shadow-lg">
+      <path d="M8,48 Q65,-10 122,48 Q100,40 88,48 Q76,40 65,48 Q54,40 42,48 Q30,40 8,48 Z" fill="#4caf50" stroke="#2e7d32" strokeWidth="3" />
+      <path d="M65,8 L65,48 M30,30 L65,48 M100,30 L65,48" stroke="#2e7d32" strokeWidth="1.5" />
+      <line x1="65" y1="48" x2="65" y2="90" stroke="#2e7d32" strokeWidth="4" />
+      <Hedgehog x={7} y={40} />
+      <g stroke="#7ec8e3" strokeWidth="2.5" strokeDasharray="5,4">
+        <line x1="4" y1="56" x2="0" y2="74" /><line x1="126" y1="56" x2="122" y2="74" />
       </g>
     </svg>
   );
 };
 
-export const MeiCharacter: React.FC = () => (
+/** Aoi: a girl in a bucket hat and green overalls */
+export const GirlCharacter: React.FC = () => (
   <svg viewBox="0 0 100 130" width="100%" height="100%" className="drop-shadow-md">
-    {/* Pigtails */}
-    <circle cx="20" cy="48" r="12" fill="#6d391f" />
-    <circle cx="80" cy="48" r="12" fill="#6d391f" />
-
-    {/* Straw Hat with Red Ribbon */}
-    <ellipse cx="50" cy="34" rx="38" ry="12" fill="#f8da59" stroke="#b08b1a" strokeWidth="1.5" />
-    <circle cx="50" cy="25" r="20" fill="#fad755" stroke="#b08b1a" strokeWidth="1.5" />
-    <path d="M30,34 Q50,40 70,34" stroke="#e83626" strokeWidth="4.5" fill="none" />
-
+    {/* Short bob hair */}
+    <path d="M26,52 Q24,26 50,24 Q76,26 74,52 Q74,64 66,66 L34,66 Q26,64 26,52 Z" fill="#2f2a3a" />
+    {/* Bucket hat */}
+    <ellipse cx="50" cy="30" rx="34" ry="9" fill="#5fa8d3" stroke="#2f6f96" strokeWidth="1.5" />
+    <path d="M30,30 Q32,10 50,10 Q68,10 70,30 Z" fill="#7cc0e6" stroke="#2f6f96" strokeWidth="1.5" />
     {/* Face */}
-    <circle cx="50" cy="52" r="22" fill="#fedcc2" />
-    <circle cx="42" cy="50" r="3" fill="#2d221c" />
-    <circle cx="58" cy="50" r="3" fill="#2d221c" />
-    {/* Rosy Cheeks */}
-    <ellipse cx="36" cy="58" rx="4.5" ry="3" fill="#f98075" opacity="0.85" />
-    <ellipse cx="64" cy="58" rx="4.5" ry="3" fill="#f98075" opacity="0.85" />
-    <path d="M47,60 Q50,64 53,60" stroke="#b34e3f" strokeWidth="2" fill="none" strokeLinecap="round" />
-
-    {/* White Blouse and Pink Pinafore Dress */}
-    <rect x="36" y="68" width="28" height="15" fill="#ffffff" rx="4" />
-    <polygon points="28,80 72,80 80,106 20,106" fill="#e84568" stroke="#aa2340" strokeWidth="1.5" />
-
-    {/* Running Legs */}
-    <rect x="34" y="105" width="8" height="20" fill="#fedcc2" rx="4" transform="rotate(18 34 105)" />
-    <rect x="56" y="105" width="8" height="20" fill="#fedcc2" rx="4" transform="rotate(-25 56 105)" />
-    {/* Yellow Shoes */}
-    <ellipse cx="32" cy="124" rx="7" ry="4" fill="#f7ca36" />
-    <ellipse cx="68" cy="123" rx="7" ry="4" fill="#f7ca36" />
+    <circle cx="50" cy="52" r="18" fill="#fedcc2" />
+    <circle cx="43" cy="51" r="2.6" fill="#2d221c" />
+    <circle cx="57" cy="51" r="2.6" fill="#2d221c" />
+    <ellipse cx="38" cy="57" rx="3.5" ry="2.2" fill="#f98075" opacity="0.7" />
+    <ellipse cx="62" cy="57" rx="3.5" ry="2.2" fill="#f98075" opacity="0.7" />
+    <path d="M46,60 Q50,63 54,60" stroke="#b34e3f" strokeWidth="2" fill="none" strokeLinecap="round" />
+    {/* Yellow T-shirt and green overalls */}
+    <rect x="34" y="70" width="32" height="12" fill="#facc15" rx="4" />
+    <path d="M32,78 L68,78 L72,106 L28,106 Z" fill="#4d9a5b" stroke="#2f6b3a" strokeWidth="1.5" />
+    <rect x="44" y="84" width="12" height="8" rx="2" fill="#3c7f49" />
+    {/* Legs and red rain boots */}
+    <rect x="35" y="104" width="9" height="16" fill="#fedcc2" rx="4" />
+    <rect x="56" y="104" width="9" height="16" fill="#fedcc2" rx="4" />
+    <rect x="32" y="116" width="14" height="9" rx="3" fill="#dc2626" />
+    <rect x="54" y="116" width="14" height="9" rx="3" fill="#dc2626" />
   </svg>
 );
 
-export const SootSprites: React.FC = () => (
+/** A few curious fireflies with glowing tails */
+export const FireflySprites: React.FC = () => (
   <svg viewBox="0 0 170 100" width="100%" height="100%" className="drop-shadow-lg">
-    {/* Left Soot Sprite */}
-    <g>
-      <circle cx="45" cy="55" r="30" fill="#16181b" />
-      <circle cx="37" cy="50" r="9" fill="#ffffff" />
-      <circle cx="38" cy="50" r="4" fill="#000000" />
-      <circle cx="53" cy="50" r="9" fill="#ffffff" />
-      <circle cx="52" cy="50" r="4" fill="#000000" />
-      {/* Fluffy spikes */}
-      <circle cx="20" cy="50" r="4" fill="#16181b" />
-      <circle cx="70" cy="52" r="4" fill="#16181b" />
-      <circle cx="46" cy="24" r="4" fill="#16181b" />
-      <circle cx="48" cy="85" r="4" fill="#16181b" />
-    </g>
-
-    {/* Right Little Soot Sprite */}
-    <g transform="translate(65, -12)">
-      <circle cx="50" cy="60" r="25" fill="#16181b" />
-      <circle cx="44" cy="56" r="7.5" fill="#ffffff" />
-      <circle cx="45" cy="56" r="3.5" fill="#000000" />
-      <circle cx="58" cy="56" r="7.5" fill="#ffffff" />
-      <circle cx="57" cy="56" r="3.5" fill="#000000" />
-    </g>
-
-    {/* Tiny Soot Sprite */}
-    <g transform="translate(115, 20)">
-      <circle cx="20" cy="30" r="16" fill="#16181b" />
-      <circle cx="16" cy="27" r="5" fill="#fff" />
-      <circle cx="16" cy="27" r="2.5" fill="#000" />
-      <circle cx="24" cy="27" r="5" fill="#fff" />
-      <circle cx="24" cy="27" r="2.5" fill="#000" />
-    </g>
+    {[{ x: 40, y: 55, s: 1 }, { x: 105, y: 40, s: 0.8 }, { x: 145, y: 62, s: 0.6 }].map((f, i) => (
+      <g key={i} transform={`translate(${f.x} ${f.y}) scale(${f.s})`}>
+        <circle cx="0" cy="12" r="16" fill="#fef08a" opacity="0.35" />
+        <ellipse cx="0" cy="10" rx="7" ry="9" fill="#fde047" />
+        <ellipse cx="0" cy="-4" rx="8" ry="9" fill="#3f3a2e" />
+        <ellipse cx="-9" cy="-8" rx="9" ry="5" fill="#e0f2fe" opacity="0.8" transform="rotate(-25)" />
+        <ellipse cx="9" cy="-8" rx="9" ry="5" fill="#e0f2fe" opacity="0.8" transform="rotate(25)" />
+        <circle cx="-3" cy="-6" r="2" fill="#fff" />
+        <circle cx="3" cy="-6" r="2" fill="#fff" />
+        <path d="M-3,-14 L-7,-22 M3,-14 L7,-22" stroke="#3f3a2e" strokeWidth="1.5" />
+      </g>
+    ))}
   </svg>
 );
 

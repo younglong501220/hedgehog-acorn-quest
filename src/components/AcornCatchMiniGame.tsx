@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { ArrowLeft, Play, RotateCcw, Volume2, Trophy, Heart } from 'lucide-react';
-import { totoroSynth } from '../audio/totoroSynth';
+import { forestSynth } from '../audio/forestSynth';
 
 interface Item {
   x: number;
   y: number;
   speed: number;
-  type: 'acorn' | 'golden_acorn' | 'soot' | 'leaf';
+  type: 'acorn' | 'golden_acorn' | 'resin' | 'leaf';
   size: number;
 }
 
@@ -47,8 +47,8 @@ export const AcornCatchMiniGame: React.FC<AcornCatchMiniGameProps> = ({
     itemsRef.current = [];
     lastSpawnRef.current = Date.now();
 
-    if (!totoroSynth.isPlaying) {
-      totoroSynth.startTheme();
+    if (!forestSynth.isPlaying) {
+      forestSynth.startTheme();
     }
   }, []);
 
@@ -56,7 +56,7 @@ export const AcornCatchMiniGame: React.FC<AcornCatchMiniGameProps> = ({
     setIsPlaying(false);
     isPlayingRef.current = false;
     setGameOver(true);
-    totoroSynth.playSfxHurt();
+    forestSynth.playSfxHurt();
     const finalScore = scoreRef.current;
     if (finalScore > 0) {
       onAddAcornsToStash(finalScore);
@@ -112,7 +112,7 @@ export const AcornCatchMiniGame: React.FC<AcornCatchMiniGameProps> = ({
         if (rand < 0.15) {
           itemType = 'golden_acorn';
         } else if (rand < 0.38) {
-          itemType = 'soot';
+          itemType = 'resin';
         } else if (rand < 0.5) {
           itemType = 'leaf';
         }
@@ -122,7 +122,7 @@ export const AcornCatchMiniGame: React.FC<AcornCatchMiniGameProps> = ({
           y: -20,
           speed: Math.random() * 2 + 2.5,
           type: itemType,
-          size: itemType === 'golden_acorn' ? 24 : itemType === 'soot' ? 22 : 18,
+          size: itemType === 'golden_acorn' ? 24 : itemType === 'resin' ? 22 : 18,
         });
       }
 
@@ -144,20 +144,20 @@ export const AcornCatchMiniGame: React.FC<AcornCatchMiniGameProps> = ({
         if (distX < playerWidth / 2 + 10 && distY < playerHeight / 2) {
           // Collected item
           if (item.type === 'acorn') {
-            totoroSynth.playSfxAcorn();
+            forestSynth.playSfxAcorn();
             scoreRef.current += 10;
             setScore(scoreRef.current);
           } else if (item.type === 'golden_acorn') {
-            totoroSynth.playSfxRoar();
-            totoroSynth.playSfxAcorn();
+            forestSynth.playSfxRoar();
+            forestSynth.playSfxAcorn();
             scoreRef.current += 50;
             setScore(scoreRef.current);
           } else if (item.type === 'leaf') {
             scoreRef.current += 5;
             setScore(scoreRef.current);
-          } else if (item.type === 'soot') {
+          } else if (item.type === 'resin') {
             // Hurt!
-            totoroSynth.playSfxHurt();
+            forestSynth.playSfxHurt();
             livesRef.current -= 1;
             setLives(livesRef.current);
             if (livesRef.current <= 0) {
@@ -202,25 +202,20 @@ export const AcornCatchMiniGame: React.FC<AcornCatchMiniGameProps> = ({
           ctx.arc(0, -5, 10.5, Math.PI, 0);
           ctx.fill();
           ctx.shadowBlur = 0;
-        } else if (item.type === 'soot') {
-          // Soot sprite (obstacle)
-          ctx.fillStyle = '#0f1114';
+        } else if (item.type === 'resin') {
+          // Sticky pine-resin blob (obstacle)
+          ctx.fillStyle = '#b45309';
           ctx.beginPath();
-          ctx.arc(0, 0, 11, 0, Math.PI * 2);
+          ctx.moveTo(0, -12);
+          ctx.quadraticCurveTo(11, 2, 0, 11);
+          ctx.quadraticCurveTo(-11, 2, 0, -12);
           ctx.fill();
-          // Eyes
-          ctx.fillStyle = '#ffffff';
+          ctx.fillStyle = 'rgba(255, 237, 180, 0.7)';
           ctx.beginPath();
-          ctx.arc(-3, -2, 3.5, 0, Math.PI * 2);
-          ctx.arc(3, -2, 3.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#000000';
-          ctx.beginPath();
-          ctx.arc(-3, -2, 1.5, 0, Math.PI * 2);
-          ctx.arc(3, -2, 1.5, 0, Math.PI * 2);
+          ctx.arc(-3, -1, 2.5, 0, Math.PI * 2);
           ctx.fill();
         } else if (item.type === 'leaf') {
-          // Green Camphor Leaf
+          // Green oak leaf
           ctx.fillStyle = '#4ade80';
           ctx.beginPath();
           ctx.ellipse(0, 0, 12, 6, Math.PI / 4, 0, Math.PI * 2);
@@ -230,44 +225,36 @@ export const AcornCatchMiniGame: React.FC<AcornCatchMiniGameProps> = ({
         ctx.restore();
       }
 
-      // Draw Totoro Player
+      // Draw hedgehog player
       ctx.save();
       ctx.translate(playerX, playerY);
-
-      // Medium Blue Totoro
-      ctx.fillStyle = '#3b72a2';
+      ctx.fillStyle = '#6b4f37';
       ctx.beginPath();
-      ctx.ellipse(0, -10, 22, 26, 0, 0, Math.PI * 2);
+      ctx.moveTo(-24, -8);
+      for (let i = 0; i <= 8; i++) {
+        const ang = Math.PI + (i / 8) * Math.PI;
+        const r = i % 2 === 0 ? 30 : 22;
+        ctx.lineTo(Math.cos(ang) * r, -8 + Math.sin(ang) * r);
+      }
+      ctx.closePath();
       ctx.fill();
-
-      // Ears
+      ctx.fillStyle = '#8c6a4a';
       ctx.beginPath();
-      ctx.ellipse(-10, -36, 4, 11, -0.15, 0, Math.PI * 2);
-      ctx.ellipse(10, -36, 4, 11, 0.15, 0, Math.PI * 2);
+      ctx.ellipse(0, -6, 21, 20, 0, 0, Math.PI * 2);
       ctx.fill();
-
-      // Belly
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = '#f6e4c8';
       ctx.beginPath();
-      ctx.ellipse(0, -6, 14, 17, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -2, 14, 13, 0, 0, Math.PI * 2);
       ctx.fill();
-
-      // Eyes
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = '#1d1510';
       ctx.beginPath();
-      ctx.arc(-6, -20, 4, 0, Math.PI * 2);
-      ctx.arc(6, -20, 4, 0, Math.PI * 2);
+      ctx.arc(-5, -8, 2.2, 0, Math.PI * 2);
+      ctx.arc(5, -8, 2.2, 0, Math.PI * 2);
+      ctx.arc(0, -2, 2.4, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#111';
-      ctx.beginPath();
-      ctx.arc(-6, -20, 2, 0, Math.PI * 2);
-      ctx.arc(6, -20, 2, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Acorn collection basket / umbrella overhead
       ctx.fillStyle = '#8b5a2b';
       ctx.beginPath();
-      ctx.arc(0, 4, 18, 0, Math.PI);
+      ctx.arc(0, 8, 18, 0, Math.PI);
       ctx.fill();
 
       ctx.restore();
@@ -392,7 +379,7 @@ export const AcornCatchMiniGame: React.FC<AcornCatchMiniGameProps> = ({
                 <div>
                   <h3 className="text-2xl font-bold text-amber-300">樟樹落雨接橡實挑戰</h3>
                   <p className="text-stone-300 text-sm mt-1 max-w-md">
-                    移動中龍貓接住掉落的黃金橡實 (+50) 與普通橡實 (+10)，避開黑色灰塵精靈！左右滑動或鍵盤 A/D 控制。
+                    移動栗栗接住掉落的黃金橡實 (+50) 與普通橡實 (+10)，避開黏答答的松脂球！左右滑動或鍵盤 A/D 控制。
                   </p>
                 </div>
                 <button

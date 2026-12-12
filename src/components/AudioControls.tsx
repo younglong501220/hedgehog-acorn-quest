@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Play, Pause, Volume2, VolumeX, FastForward, Music } from 'lucide-react';
-import { totoroSynth, NoteEvent } from '../audio/totoroSynth';
+import { forestSynth, NoteEvent } from '../audio/forestSynth';
 
 interface AudioControlsProps {
   onOpenSoundboard?: () => void;
@@ -11,14 +11,14 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
   const [volume, setVolume] = useState<number>(0.5);
   const [isMuted, setIsMuted] = useState<boolean>(false);
   const [tempo, setTempo] = useState<number>(1.0);
-  const [currentLyric, setCurrentLyric] = useState<string>('となりのトトロ 8-bit 雙聲道音效晶片');
+  const [currentLyric, setCurrentLyric] = useState<string>('橡實小徑 8-bit 雙聲道音效晶片');
   const [activeStep, setActiveStep] = useState<number>(0);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const animFrameRef = useRef<number | null>(null);
 
   useEffect(() => {
-    totoroSynth.setStepCallback((step: number, note: NoteEvent) => {
+    forestSynth.setStepCallback((step: number, note: NoteEvent) => {
       setActiveStep(step);
       if (note.lyric) {
         setCurrentLyric(note.lyric);
@@ -27,7 +27,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
 
     return () => {
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current);
-      totoroSynth.stopTheme();
+      forestSynth.stopTheme();
     };
   }, []);
 
@@ -38,14 +38,14 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const analyser = totoroSynth.getAnalyser();
+    const analyser = forestSynth.getAnalyser();
 
     const draw = () => {
       animFrameRef.current = requestAnimationFrame(draw);
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      if (!analyser || !totoroSynth.isPlaying) {
+      if (!analyser || !forestSynth.isPlaying) {
         // Flat line idle state
         ctx.strokeStyle = '#3d6148';
         ctx.lineWidth = 2;
@@ -95,7 +95,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
   }, [isPlaying]);
 
   const handleTogglePlay = () => {
-    const playing = totoroSynth.toggleTheme();
+    const playing = forestSynth.toggleTheme();
     setIsPlaying(playing);
   };
 
@@ -103,7 +103,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
     const val = parseFloat(e.target.value);
     setVolume(val);
     setIsMuted(val === 0);
-    totoroSynth.setVolume(val);
+    forestSynth.setVolume(val);
   };
 
   const handleToggleMute = () => {
@@ -111,16 +111,16 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
       setIsMuted(false);
       const prevVol = volume > 0 ? volume : 0.5;
       setVolume(prevVol);
-      totoroSynth.setVolume(prevVol);
+      forestSynth.setVolume(prevVol);
     } else {
       setIsMuted(true);
-      totoroSynth.setVolume(0);
+      forestSynth.setVolume(0);
     }
   };
 
   const handleTempoChange = (newTempo: number) => {
     setTempo(newTempo);
-    totoroSynth.setTempo(newTempo);
+    forestSynth.setTempo(newTempo);
   };
 
   return (
@@ -129,7 +129,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
       <div className="flex items-center gap-3 min-w-[200px]">
         <button
           onClick={handleTogglePlay}
-          aria-label={isPlaying ? '暫停背景音樂' : '播放となりのトトロ主題曲'}
+          aria-label={isPlaying ? '暫停背景音樂' : '播放橡實小徑主題曲'}
           className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg font-medium text-sm transition-all duration-200 cursor-pointer ${
             isPlaying
               ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold shadow-md shadow-amber-900/30'
@@ -143,7 +143,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
         <div className="flex flex-col">
           <span className="text-xs font-semibold text-amber-300 tracking-wide flex items-center gap-1.5">
             <span className={`inline-block w-2 h-2 rounded-full ${isPlaying ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'}`} />
-            となりのトトロ (8-bit 雙聲道)
+            橡實小徑 (8-bit 雙聲道)
           </span>
           <span className="text-[11px] text-emerald-300/80 font-mono">
             {isPlaying ? `♪ [節拍 #${activeStep}] 唱詞: ${currentLyric}` : '點擊播放純代碼雙聲道方波伴奏'}

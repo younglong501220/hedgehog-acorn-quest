@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { X, Sparkles, Volume2, Music4 } from 'lucide-react';
-import { totoroSynth } from '../audio/totoroSynth';
+import { forestSynth } from '../audio/forestSynth';
 
 interface MusicBoxModalProps {
   isOpen: boolean;
@@ -34,7 +34,7 @@ export const MusicBoxModal: React.FC<MusicBoxModalProps> = ({ isOpen, onClose })
 
   const playNote = (freq: number, name: string) => {
     setActiveNote(name);
-    totoroSynth.playTone(freq, waveType, 0.35, 0.22);
+    forestSynth.playTone(freq, waveType, 0.35, 0.22);
     setTimeout(() => setActiveNote(null), 300);
   };
 
@@ -69,18 +69,18 @@ export const MusicBoxModal: React.FC<MusicBoxModalProps> = ({ isOpen, onClose })
           </h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
             <button
-              onClick={() => totoroSynth.playSfxJump()}
+              onClick={() => forestSynth.playSfxJump()}
               className="flex items-center gap-2 px-3 py-2.5 bg-stone-800 hover:bg-emerald-900/80 border border-emerald-800/60 rounded-xl text-xs font-medium text-stone-200 hover:text-amber-200 transition-all cursor-pointer shadow"
             >
               <span className="text-base">🦘</span>
               <div className="text-left">
-                <div className="font-semibold">陀螺彈跳騰空</div>
+                <div className="font-semibold">楓種旋轉騰空</div>
                 <div className="text-[10px] text-stone-400 font-mono">Triangle Sweep</div>
               </div>
             </button>
 
             <button
-              onClick={() => totoroSynth.playSfxAcorn()}
+              onClick={() => forestSynth.playSfxAcorn()}
               className="flex items-center gap-2 px-3 py-2.5 bg-stone-800 hover:bg-emerald-900/80 border border-emerald-800/60 rounded-xl text-xs font-medium text-stone-200 hover:text-amber-200 transition-all cursor-pointer shadow"
             >
               <span className="text-base">🌰</span>
@@ -91,29 +91,29 @@ export const MusicBoxModal: React.FC<MusicBoxModalProps> = ({ isOpen, onClose })
             </button>
 
             <button
-              onClick={() => totoroSynth.playSfxRoar()}
+              onClick={() => forestSynth.playSfxRoar()}
               className="flex items-center gap-2 px-3 py-2.5 bg-stone-800 hover:bg-emerald-900/80 border border-emerald-800/60 rounded-xl text-xs font-medium text-stone-200 hover:text-amber-200 transition-all cursor-pointer shadow"
             >
               <span className="text-base">📢</span>
               <div className="text-left">
-                <div className="font-semibold">大龍貓震撼咆哮</div>
+                <div className="font-semibold">呼呼爺爺震撼咆哮</div>
                 <div className="text-[10px] text-stone-400 font-mono">Sawtooth Pitch Drop</div>
               </div>
             </button>
 
             <button
-              onClick={() => totoroSynth.playSfxCatbus()}
+              onClick={() => forestSynth.playSfxExpress()}
               className="flex items-center gap-2 px-3 py-2.5 bg-stone-800 hover:bg-emerald-900/80 border border-emerald-800/60 rounded-xl text-xs font-medium text-stone-200 hover:text-amber-200 transition-all cursor-pointer shadow"
             >
               <span className="text-base">🐱🚌</span>
               <div className="text-left">
-                <div className="font-semibold">貓巴士雙眼放光鳴笛</div>
+                <div className="font-semibold">松鼠快遞雙眼放光鳴笛</div>
                 <div className="text-[10px] text-stone-400 font-mono">Sawtooth Meow Horn</div>
               </div>
             </button>
 
             <button
-              onClick={() => totoroSynth.playSfxHurt()}
+              onClick={() => forestSynth.playSfxHurt()}
               className="flex items-center gap-2 px-3 py-2.5 bg-stone-800 hover:bg-rose-950/60 border border-rose-800/50 rounded-xl text-xs font-medium text-stone-200 hover:text-rose-200 transition-all cursor-pointer shadow"
             >
               <span className="text-base">💔</span>
@@ -124,7 +124,7 @@ export const MusicBoxModal: React.FC<MusicBoxModalProps> = ({ isOpen, onClose })
             </button>
 
             <button
-              onClick={() => totoroSynth.playSfxVictory()}
+              onClick={() => forestSynth.playSfxVictory()}
               className="flex items-center gap-2 px-3 py-2.5 bg-stone-800 hover:bg-amber-950/60 border border-amber-700/60 rounded-xl text-xs font-medium text-stone-200 hover:text-amber-200 transition-all cursor-pointer shadow"
             >
               <span className="text-base">🏆</span>
@@ -179,7 +179,7 @@ export const MusicBoxModal: React.FC<MusicBoxModalProps> = ({ isOpen, onClose })
             ))}
           </div>
           <p className="text-[11px] text-stone-500 text-center mt-2">
-            提示：可點擊按鍵彈奏出「となりのトトロ」的主題旋律：G4 - C5 - D5 - E5 ...
+            提示：可點擊按鍵彈奏出「橡實小徑」的主題旋律：E4 - G4 - A4 - G4 ...
           </p>
         </div>
       </div>

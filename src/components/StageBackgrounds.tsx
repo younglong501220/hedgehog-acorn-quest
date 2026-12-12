@@ -45,28 +45,21 @@ export const BusStopBackground: React.FC<StageProps> = ({ active }) => (
         <line x1="870" y1="0" x2="840" y2="420" />
       </g>
 
-      {/* Bus Stop Ground & Puddles */}
+      {/* Mushroom bridge ground & puddles */}
       <rect x="0" y="350" width="900" height="70" fill="#141f17" />
       <ellipse cx="280" cy="385" rx="140" ry="16" fill="url(#rainPuddle)" />
       <ellipse cx="640" cy="390" rx="90" ry="12" fill="url(#rainPuddle)" />
 
-      {/* Bus Stop Sign: 前沢行き 稲荷前 */}
-      <g transform="translate(730, 160)">
-        {/* Pole */}
-        <rect x="18" y="25" width="8" height="200" fill="#752e25" rx="2" />
-        {/* Circular Signboard */}
-        <circle cx="22" cy="35" r="38" fill="#fdfbf7" stroke="#752e25" strokeWidth="6" />
-        <circle cx="22" cy="35" r="32" fill="none" stroke="#ba4730" strokeWidth="2.5" />
-        <text x="22" y="30" fontSize="10" textAnchor="middle" fontWeight="bold" fill="#333" fontFamily="sans-serif">
-          前沢行き
-        </text>
-        <text x="22" y="47" fontSize="15" textAnchor="middle" fontWeight="900" fill="#b02615" fontFamily="sans-serif">
-          稲荷前
-        </text>
-        <circle cx="22" cy="78" r="4" fill="#5c2018" />
+      {/* Mushroom bridge signpost */}
+      <g transform="translate(720, 170)">
+        <rect x="20" y="40" width="8" height="190" fill="#6b4423" rx="2" />
+        <path d="M-14,44 Q24,-6 62,44 Z" fill="#d9483b" stroke="#8a2a20" strokeWidth="3" />
+        <circle cx="6" cy="28" r="5" fill="#fdfbf7" /><circle cx="30" cy="18" r="6" fill="#fdfbf7" /><circle cx="46" cy="34" r="4" fill="#fdfbf7" />
+        <rect x="-6" y="70" width="60" height="22" rx="4" fill="#f3e6c8" stroke="#6b4423" strokeWidth="2.5" />
+        <text x="24" y="86" fontSize="12" textAnchor="middle" fontWeight="900" fill="#6b4423" fontFamily="sans-serif">蘑菇橋</text>
       </g>
 
-      {/* Overhanging Camphor Tree Branch with Raindrops */}
+      {/* Overhanging oak branch with raindrops */}
       <path d="M-20,-10 Q220,100 480,20 Q650,-20 920,40 L920,-20 L-20,-20 Z" fill="#1b3d27" />
       <circle cx="280" cy="70" r="4" fill="#a4e4d5" opacity="0.6" />
       <circle cx="390" cy="55" r="3" fill="#a4e4d5" opacity="0.6" />
@@ -184,7 +177,7 @@ export const SunsetEndingBackground: React.FC<StageProps> = ({ active }) => (
       <polygon points="0,290 180,240 380,280 620,230 900,280 900,420 0,420" fill="#4d6432" />
       <polygon points="0,330 260,300 520,340 760,295 900,325 900,420 0,420" fill="#2d4220" />
 
-      {/* Kusakabe Family Rural House (草壁家) */}
+      {/* Cozy forest cottage */}
       <g transform="translate(180, 270)">
         <rect x="10" y="25" width="75" height="45" fill="#281a13" />
         <polygon points="0,25 48,-15 95,25" fill="#753023" />

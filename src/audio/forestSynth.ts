@@ -1,6 +1,5 @@
 /**
- * Web Audio API 8-bit Synthesizer for "となりのトトロ" (My Neighbor Totoro Theme)
- * Composed by Joe Hisaishi
+ * Web Audio API 8-bit Synthesizer with an original forest walking theme
  * Dual-channel chip sound: Lead Square wave + Bass Triangle wave
  */
 
@@ -16,84 +15,43 @@ const C3 = 130.81, D3 = 146.83, E3 = 164.81, F3 = 174.61, G3 = 196.00, A3 = 220.
 const C4 = 261.63, D4 = 293.66, E4 = 329.63, F4 = 349.23, G4 = 392.00, A4 = 440.00, B4 = 493.88;
 const C5 = 523.25, D5 = 587.33, E5 = 659.25, F5 = 698.46, G5 = 783.99, A5 = 880.00, B5 = 987.77;
 
-export const TOTORO_SCORE: NoteEvent[] = [
-  // Intro Call: トットロ トット～ロ (0:04)
-  { m: C5, b: C3, d: 240, lyric: "トットロ" },
-  { m: C5, b: G3, d: 240, lyric: "トットロ" },
-  { m: E5, b: C3, d: 240, lyric: "トット～" },
-  { m: G5, b: G3, d: 420, lyric: "～ロ♪" },
-  { m: 0,  b: 0,  d: 80,  lyric: "..." },
-  { m: E5, b: C3, d: 240, lyric: "トットロ" },
-  { m: D5, b: G3, d: 240, lyric: "トット～" },
-  { m: C5, b: C3, d: 520, lyric: "～ロ♪" },
-  { m: 0,  b: 0,  d: 120, lyric: "..." },
-
-  // Intro Call 2: トットロ トット～ロ
-  { m: C5, b: C3, d: 240, lyric: "トットロ" },
-  { m: C5, b: G3, d: 240, lyric: "トットロ" },
-  { m: E5, b: C3, d: 240, lyric: "トット～" },
-  { m: G5, b: G3, d: 420, lyric: "～ロ♪" },
-  { m: 0,  b: 0,  d: 80,  lyric: "..." },
-  { m: A4, b: F3, d: 240, lyric: "森の" },
-  { m: C5, b: G3, d: 240, lyric: "精霊" },
-  { m: D5, b: C3, d: 550, lyric: "トトロ～♪" },
-  { m: 0,  b: 0,  d: 160, lyric: "..." },
-
-  // Chorus: となりのトトロ～ トトロ～
-  { m: G4, b: C3, d: 220, lyric: "とな" },
-  { m: C5, b: G3, d: 220, lyric: "りの" },
-  { m: D5, b: C3, d: 220, lyric: "トト" },
-  { m: E5, b: G3, d: 400, lyric: "ロ～" },
-  { m: F5, b: F3, d: 200, lyric: "トト" },
-  { m: E5, b: G3, d: 200, lyric: "ロ～" },
-  { m: D5, b: C3, d: 200, lyric: "トト" },
-  { m: C5, b: G3, d: 380, lyric: "ロ～♪" },
-  { m: E5, b: C3, d: 220, lyric: "とな" },
-  { m: G5, b: G3, d: 220, lyric: "りの" },
-  { m: E5, b: C3, d: 440, lyric: "トトロ" },
-  { m: D5, b: G3, d: 220, lyric: "トト" },
-  { m: E5, b: C3, d: 220, lyric: "～" },
-  { m: C5, b: G3, d: 500, lyric: "ロ～♪" },
-  { m: 0,  b: 0,  d: 120, lyric: "..." },
-
-  // Verse: 森の中に 昔から住んでる～
-  { m: E5, b: C3, d: 200, lyric: "森の" },
-  { m: E5, b: G3, d: 200, lyric: "中に" },
-  { m: E5, b: C3, d: 200, lyric: "むか" },
-  { m: D5, b: G3, d: 200, lyric: "しから" },
-  { m: C5, b: A3, d: 220, lyric: "すん" },
-  { m: A4, b: F3, d: 220, lyric: "でる～" },
-  { m: C5, b: G3, d: 220, lyric: "とな" },
-  { m: D5, b: C3, d: 440, lyric: "りの～" },
-  { m: 0,  b: 0,  d: 100, lyric: "..." },
-
-  // Climax: 子供のときにだけ あなたに訪れる～
-  { m: G4, b: C3, d: 220, lyric: "子供の" },
-  { m: C5, b: G3, d: 220, lyric: "ときに" },
-  { m: D5, b: C3, d: 220, lyric: "だけ" },
-  { m: E5, b: G3, d: 380, lyric: "あなたに" },
-  { m: F5, b: F3, d: 200, lyric: "おとず" },
-  { m: E5, b: G3, d: 200, lyric: "れる～" },
-  { m: D5, b: C3, d: 200, lyric: "不思議な" },
-  { m: C5, b: G3, d: 400, lyric: "であい～" },
-  { m: E5, b: C3, d: 220, lyric: "雨の" },
-  { m: E5, b: G3, d: 220, lyric: "バス停" },
-  { m: E5, b: C3, d: 220, lyric: "夜の" },
-  { m: D5, b: G3, d: 220, lyric: "大樟樹" },
-  { m: C5, b: A3, d: 220, lyric: "どんどこ" },
-  { m: D5, b: F3, d: 220, lyric: "おどろ" },
-  { m: E5, b: G3, d: 220, lyric: "う～" },
-  { m: C5, b: C3, d: 400, lyric: "ニャー！" },
-
-  // Outro: 不思議な出会い～
-  { m: D5, b: G3, d: 240, lyric: "となりの" },
-  { m: E5, b: C3, d: 240, lyric: "トトロ" },
-  { m: D5, b: G3, d: 240, lyric: "トトロ" },
-  { m: C5, b: C3, d: 680, lyric: "ト～ト～ロ～♪" },
-  { m: 0,  b: 0,  d: 350, lyric: "（間奏休憩）" },
+export const FOREST_SCORE: NoteEvent[] = [
+  // Original "Acorn Path" theme - gentle walking tune in C major
+  { m: E4, b: C3, d: 260, lyric: "♪" },
+  { m: G4, b: G3, d: 260, lyric: "♪" },
+  { m: A4, b: F3, d: 260, lyric: "♪" },
+  { m: G4, b: C3, d: 520, lyric: "♪" },
+  { m: E4, b: C3, d: 260, lyric: "♪" },
+  { m: D4, b: G3, d: 260, lyric: "♪" },
+  { m: E4, b: C3, d: 520, lyric: "♪" },
+  { m: 0,  b: 0,  d: 140, lyric: "..." },
+  { m: G4, b: C3, d: 260, lyric: "♪" },
+  { m: C5, b: F3, d: 260, lyric: "♪" },
+  { m: B4, b: G3, d: 260, lyric: "♪" },
+  { m: A4, b: F3, d: 520, lyric: "♪" },
+  { m: G4, b: C3, d: 260, lyric: "♪" },
+  { m: A4, b: F3, d: 260, lyric: "♪" },
+  { m: G4, b: G3, d: 520, lyric: "♪" },
+  { m: 0,  b: 0,  d: 140, lyric: "..." },
+  { m: C5, b: F3, d: 260, lyric: "♪" },
+  { m: D5, b: G3, d: 260, lyric: "♪" },
+  { m: E5, b: C3, d: 400, lyric: "♪" },
+  { m: D5, b: G3, d: 200, lyric: "♪" },
+  { m: C5, b: A3, d: 260, lyric: "♪" },
+  { m: A4, b: F3, d: 260, lyric: "♪" },
+  { m: G4, b: G3, d: 520, lyric: "♪" },
+  { m: 0,  b: 0,  d: 140, lyric: "..." },
+  { m: E4, b: C3, d: 260, lyric: "♪" },
+  { m: F4, b: F3, d: 260, lyric: "♪" },
+  { m: G4, b: G3, d: 260, lyric: "♪" },
+  { m: E4, b: C3, d: 260, lyric: "♪" },
+  { m: D4, b: G3, d: 400, lyric: "♪" },
+  { m: G4, b: G3, d: 200, lyric: "♪" },
+  { m: C4, b: C3, d: 700, lyric: "♪" },
+  { m: 0,  b: 0,  d: 400, lyric: "..." },
 ];
 
-export class TotoroSynthesizer {
+export class ForestSynthesizer {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private analyser: AnalyserNode | null = null;
@@ -193,7 +151,7 @@ export class TotoroSynthesizer {
   private tick() {
     if (!this.isPlaying) return;
 
-    const item = TOTORO_SCORE[this.currentStep];
+    const item = FOREST_SCORE[this.currentStep];
     const durationSec = (item.d / 1000) * 0.92;
 
     if (this.onStepCallback) {
@@ -209,7 +167,7 @@ export class TotoroSynthesizer {
       this.playTone(item.b, 'triangle', durationSec * 0.85, 0.16);
     }
 
-    this.currentStep = (this.currentStep + 1) % TOTORO_SCORE.length;
+    this.currentStep = (this.currentStep + 1) % FOREST_SCORE.length;
     const nextInterval = (item.d / this.tempoMultiplier);
     this.timer = window.setTimeout(() => this.tick(), nextInterval);
   }
@@ -243,7 +201,7 @@ export class TotoroSynthesizer {
     });
   }
 
-  // 3. Totoro Roar
+  // 3. Owl hoot
   public playSfxRoar() {
     this.init();
     if (!this.ctx || !this.masterGain) return;
@@ -269,8 +227,8 @@ export class TotoroSynthesizer {
     }, 70);
   }
 
-  // 5. Catbus Meow Horn
-  public playSfxCatbus() {
+  // 5. Squirrel whoosh
+  public playSfxExpress() {
     this.init();
     if (!this.ctx || !this.masterGain) return;
     const osc = this.ctx.createOscillator();
@@ -308,4 +266,4 @@ export class TotoroSynthesizer {
   }
 }
 
-export const totoroSynth = new TotoroSynthesizer();
+export const forestSynth = new ForestSynthesizer();

@@ -17,7 +17,7 @@ import {
   Shield,
   Zap,
 } from 'lucide-react';
-import { totoroSynth } from './audio/totoroSynth';
+import { forestSynth } from './audio/forestSynth';
 import {
   BusStopBackground,
   CamphorTreeBackground,
@@ -25,13 +25,13 @@ import {
   SunsetEndingBackground,
 } from './components/StageBackgrounds';
 import {
-  BigTotoro,
-  PlayerMediumTotoro,
-  MeiCharacter,
-  SootSprites,
+  BigGuardian,
+  PlayerHero,
+  GirlCharacter,
+  FireflySprites,
   StormCloud,
   GoldenAcornsPile,
-  TotoroAbility,
+  HeroAbility,
 } from './components/CharacterSprites';
 import { AudioControls } from './components/AudioControls';
 import { MusicBoxModal } from './components/MusicBoxModal';
@@ -50,29 +50,29 @@ export default function App() {
   const [stage, setStage] = useState<number>(1);
   const [hp, setHp] = useState<number>(3);
   const [acorns, setAcorns] = useState<number>(0);
-  const [ability, setAbility] = useState<TotoroAbility>('Normal');
+  const [ability, setAbility] = useState<HeroAbility>('Normal');
   const [unlockedForms, setUnlockedForms] = useState<string[]>(['Normal']);
 
   // Animation & Visual Feedback
   const [isShaking, setIsShaking] = useState<boolean>(false);
-  const [isBigTotoroRoaring, setIsBigTotoroRoaring] = useState<boolean>(false);
+  const [isBigGuardianHooting, setIsBigGuardianHooting] = useState<boolean>(false);
   const [floatingNotice, setFloatingNotice] = useState<string | null>(null);
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
 
   // Dialogue & Storyline
-  const [dialogTitle, setDialogTitle] = useState<string>('🚌 第一關：公車站的邂逅');
+  const [dialogTitle, setDialogTitle] = useState<string>('🍄 第一關：蘑菇橋的邂逅');
   const [dialogText, setDialogText] = useState<React.ReactNode>(
-    '天空下著大雨，你與大龍貓在鄉間公車站靜靜等待。此時小梅揉著眼睛走過來。雨滴嘩啦啦地下著，你決定怎麼做？'
+    '天空下著大雨，你和貓頭鷹呼呼爺爺躲在蘑菇橋邊避雨。此時小葵提著小燈籠走了過來。雨滴嘩啦啦地下著，你決定怎麼做？'
   );
 
   // Position offsets for actor animations
   const [playerLeft, setPlayerLeft] = useState<number>(240);
   const [playerBottom, setPlayerBottom] = useState<number>(50);
   const [meiLeft, setMeiLeft] = useState<number>(50);
-  const [bigTotoroLeft, setBigTotoroLeft] = useState<number>(450);
+  const [bigGuardianLeft, setBigGuardianLeft] = useState<number>(450);
 
   // Unlock abilities tracking
-  const grantAbility = (newAbility: TotoroAbility) => {
+  const grantAbility = (newAbility: HeroAbility) => {
     setAbility(newAbility);
     setUnlockedForms((prev) => (prev.includes(newAbility) ? prev : [...prev, newAbility]));
   };
@@ -87,7 +87,7 @@ export default function App() {
   const takeDamage = (): boolean => {
     const nextHp = Math.max(0, hp - 1);
     setHp(nextHp);
-    totoroSynth.playSfxHurt();
+    forestSynth.playSfxHurt();
     setIsShaking(true);
     setTimeout(() => setIsShaking(false), 420);
     showNotice('💔 生命 -1！');
@@ -108,10 +108,10 @@ export default function App() {
     setPlayerLeft(240);
     setPlayerBottom(50);
     setMeiLeft(50);
-    setBigTotoroLeft(450);
-    setDialogTitle('🚌 第一關：公車站的邂逅');
+    setBigGuardianLeft(450);
+    setDialogTitle('🍄 第一關：蘑菇橋的邂逅');
     setDialogText(
-      '天空下著大雨，你與大龍貓在鄉間公車站靜靜等待。此時小梅揉著眼睛走過來。雨滴嘩啦啦地下著，你決定怎麼做？'
+      '天空下著大雨，你和貓頭鷹呼呼爺爺躲在蘑菇橋邊避雨。此時小葵提著小燈籠走了過來。雨滴嘩啦啦地下著，你決定怎麼做？'
     );
     setIsProcessing(false);
   };
@@ -122,8 +122,8 @@ export default function App() {
 
     if (choice === 'A') {
       // Umbrella choice
-      totoroSynth.playSfxRoar();
-      setIsBigTotoroRoaring(true);
+      forestSynth.playSfxRoar();
+      setIsBigGuardianHooting(true);
       grantAbility('Umbrella');
       setAcorns((prev) => prev + 40);
       showNotice('+40 橡實！');
@@ -131,28 +131,28 @@ export default function App() {
       setDialogText(
         <span>
           <strong className="text-emerald-400">【大成功！】</strong>{' '}
-          大龍貓興奮地大吼一聲，震落樹上滿滿的黃金橡實！獲得防禦道具
-          <strong className="text-amber-300">【雨傘狀態】</strong>！
+          呼呼爺爺開心地「呼——」一聲拍動翅膀，震落樹上滿滿的黃金橡實！獲得防禦道具
+          <strong className="text-amber-300">【荷葉傘狀態】</strong>！
         </span>
       );
 
       setTimeout(() => {
-        setIsBigTotoroRoaring(false);
+        setIsBigGuardianHooting(false);
         setIsProcessing(false);
         loadStage2();
       }, 2200);
     } else if (choice === 'B') {
-      // Catbus choice
-      totoroSynth.playSfxCatbus();
-      grantAbility('Catbus');
+      // Squirrel express choice
+      forestSynth.playSfxExpress();
+      grantAbility('Express');
       setAcorns((prev) => prev + 25);
-      showNotice('貓巴士出動！+25 橡實');
+      showNotice('松鼠快遞出發！+25 橡實');
 
       setDialogText(
         <span>
           <strong className="text-amber-300">【喵嗚——！】</strong>{' '}
-          貓巴士雙眼放光疾駛而來，載上大家飛速前進！進入無敵
-          <strong className="text-amber-300">【貓巴士狀態】</strong>！
+          大鼯鼠展開飛膜從樹梢滑翔而來，載上你飛速前進！進入無敵
+          <strong className="text-amber-300">【松鼠快遞狀態】</strong>！
         </span>
       );
 
@@ -182,21 +182,21 @@ export default function App() {
     setPlayerLeft(230);
     setPlayerBottom(50);
     setMeiLeft(40);
-    setDialogTitle('🌳 第二關：樟樹巢穴的追逐');
+    setDialogTitle('🌳 第二關：橡樹巢穴的追逐');
     setDialogText(
-      '來到樟樹巨大樹洞！小梅在後面追趕，前方地面佈滿了會讓人動彈不得的小黑炭（灰塵精靈）泥濘！'
+      '來到大橡樹的巨大樹洞！小葵在後面追趕，前方地面佈滿了黏答答的松脂沼，只有螢火蟲照亮的路能通過！'
     );
     setIsProcessing(false);
   };
 
-  const handleStage2Choice = (action: 'CATBUS_DASH' | 'FLY_SPIN' | 'RUN_WALK') => {
+  const handleStage2Choice = (action: 'EXPRESS_DASH' | 'FLY_SPIN' | 'RUN_WALK') => {
     if (isProcessing) return;
     setIsProcessing(true);
 
-    if (action === 'CATBUS_DASH') {
-      if (ability === 'Catbus') {
-        totoroSynth.playSfxCatbus();
-        totoroSynth.playSfxAcorn();
+    if (action === 'EXPRESS_DASH') {
+      if (ability === 'Express') {
+        forestSynth.playSfxExpress();
+        forestSynth.playSfxAcorn();
         setAcorns((prev) => prev + 50);
         showNotice('無敵衝撞！+50 橡實');
         setPlayerLeft(640);
@@ -204,7 +204,7 @@ export default function App() {
         setDialogText(
           <span>
             <strong className="text-emerald-400">【無敵衝鋒！】</strong>{' '}
-            貓巴士十二隻腳全開，直接將小黑炭群撞得化為煙霧散開，直達樹頂！
+            大鼯鼠一口氣滑翔越過整片松脂沼，直達樹頂！
           </span>
         );
 
@@ -217,7 +217,7 @@ export default function App() {
         setDialogText(
           <span>
             <strong className="text-rose-400">【狀態不足！】</strong>{' '}
-            你現在不是貓巴士狀態，無法衝鋒！被小梅抓住了尾巴！扣 1 顆心！
+            你現在不是松鼠快遞狀態，無法滑翔！一腳踩進松脂沼黏住了！扣 1 顆心！
           </span>
         );
 
@@ -228,16 +228,16 @@ export default function App() {
       }
     } else if (action === 'FLY_SPIN') {
       grantAbility('Fly');
-      totoroSynth.playSfxJump();
+      forestSynth.playSfxJump();
       setAcorns((prev) => prev + 35);
-      showNotice('陀螺起飛！+35 橡實');
+      showNotice('楓種起飛！+35 橡實');
       setPlayerBottom(170);
       setPlayerLeft(500);
 
       setDialogText(
         <span>
           <strong className="text-emerald-400">【騰空起飛！】</strong>{' '}
-          伴隨嗡嗡風聲，你踩著旋轉陀螺優雅躍過小黑炭陷阱！
+          伴隨嗡嗡風聲，你抓著旋轉楓種優雅飛過松脂沼陷阱！
         </span>
       );
 
@@ -251,7 +251,7 @@ export default function App() {
       setDialogText(
         <span>
           <strong className="text-rose-400">【陷進去了！】</strong>{' '}
-          雙腳陷在灰塵精靈泥濘中動彈不得，扣 1 顆心！
+          雙腳陷在松脂泥濘中動彈不得，扣 1 顆心！
         </span>
       );
 
@@ -267,10 +267,10 @@ export default function App() {
     setPlayerLeft(280);
     setPlayerBottom(50);
     setMeiLeft(110);
-    setBigTotoroLeft(480);
-    setDialogTitle('🌕 第三關：月光下的どんどこ舞');
+    setBigGuardianLeft(480);
+    setDialogTitle('🌕 第三關：月光下的橡實祈福舞');
     setDialogText(
-      '登上樟樹巨木頂端！必須跳起 どんどこ 祈福舞讓巨木茁壯生長！然而天空中『暴風雨夜空魔王』正吹來猛烈強風！'
+      '登上橡樹巨木頂端！必須跳起橡實祈福舞讓巨木茁壯生長！然而天空中『暴風雨夜空魔王』正吹來猛烈強風！'
     );
     setIsProcessing(false);
   };
@@ -281,16 +281,16 @@ export default function App() {
 
     if (action === 'USE_UMBRELLA') {
       grantAbility('Umbrella');
-      totoroSynth.playSfxRoar();
-      totoroSynth.playSfxAcorn();
-      totoroSynth.playSfxVictory();
+      forestSynth.playSfxRoar();
+      forestSynth.playSfxAcorn();
+      forestSynth.playSfxVictory();
       setAcorns((prev) => prev + 100);
       showNotice('巨木通天長成！+100 橡實');
 
       setDialogText(
         <span>
           <strong className="text-emerald-400">【完美抵擋！】</strong>{' '}
-          黑色雨傘穩穩防護住狂風！伴隨著 どんどこ 踏步聲，參天巨木衝破雲霄，開滿金色橡實！
+          荷葉傘穩穩防護住狂風！伴隨著咚咚的踏步聲，參天巨木衝破雲霄，開滿金色橡實！
         </span>
       );
 
@@ -303,7 +303,7 @@ export default function App() {
       setDialogText(
         <span>
           <strong className="text-rose-400">【被風吹翻！】</strong>{' '}
-          陀螺被暴風氣流捲得打轉失去控制，扣 1 顆心！
+          楓種被暴風氣流捲得打轉失去控制，扣 1 顆心！
         </span>
       );
 
@@ -316,7 +316,7 @@ export default function App() {
       setDialogText(
         <span>
           <strong className="text-rose-400">【狂風大作！】</strong>{' '}
-          缺少雨傘防禦，強風吹得大家站不穩腳步，祈福儀式受阻！扣 1 顆心！
+          缺少荷葉傘防禦，強風吹得大家站不穩腳步，祈福儀式受阻！扣 1 顆心！
         </span>
       );
 
@@ -329,13 +329,13 @@ export default function App() {
 
   const showVictoryEnding = () => {
     setStage(4);
-    setBigTotoroLeft(420);
+    setBigGuardianLeft(420);
     setPlayerLeft(220);
     setPlayerBottom(50);
-    setDialogTitle('🌅 溫馨大結局：夕陽下的草壁家');
+    setDialogTitle('🌅 溫馨大結局：夕陽下的森林小屋');
     setDialogText(
       <span>
-        冒險圓滿完成！大樟樹的種子在月光與微風中破土萌發，你在這段奇幻旅程中共收穫了豐富的黃金橡實，守護了森林的和平！
+        冒險圓滿完成！大橡樹的種子在月光與微風中破土萌發，你在這段奇幻旅程中共收穫了豐富的黃金橡實，守護了森林的和平！
       </span>
     );
   };
@@ -344,7 +344,7 @@ export default function App() {
     setStage(0); // 0 indicates Game Over
     setDialogTitle('🌧️ 體力耗盡');
     setDialogText(
-      '微風吹拂著大樟樹的樹葉，雨滴落入土中。深呼吸一口氣，森林隨時歡迎你再次啟程探險！'
+      '微風吹拂著大橡樹的樹葉，雨滴落入土中。深呼吸一口氣，森林隨時歡迎你再次啟程探險！'
     );
   };
 
@@ -363,11 +363,11 @@ export default function App() {
   };
 
   // Ability names for HUD
-  const abilityLabelMap: Record<TotoroAbility, string> = {
-    Normal: '普通中龍貓 🌰',
-    Fly: '陀螺高空飛行 🌀',
-    Catbus: '貓巴士疾馳 🐱🚌',
-    Umbrella: '雨傘防護 ☂️',
+  const abilityLabelMap: Record<HeroAbility, string> = {
+    Normal: '刺蝟栗栗 🌰',
+    Fly: '楓種高空飛行 🍁',
+    Express: '松鼠快遞 🐿️💨',
+    Umbrella: '荷葉傘防護 🍃',
   };
 
   return (
@@ -377,7 +377,7 @@ export default function App() {
         {/* Zone 1: Single text element wordmark */}
         <h1 className="text-lg md:text-xl font-bold tracking-tight text-amber-300 flex items-center gap-2">
           <TreePine className="w-5 h-5 text-emerald-400" />
-          <span>龍貓與大樟樹的橡實尋寶記</span>
+          <span>刺蝟栗栗與大橡樹的橡實尋寶記</span>
         </h1>
 
         {/* Zone 2: Navigation Links */}
@@ -481,37 +481,37 @@ export default function App() {
 
               {/* Actor Layer */}
               <div className="absolute inset-0 pointer-events-none z-10">
-                {/* Big Totoro (visible in Stage 1, 3, 4) */}
+                {/* Big guardian owl (visible in Stage 1, 3, 4) */}
                 {(stage === 1 || stage === 3 || stage === 4) && (
                   <div
                     className="absolute transition-all duration-700"
                     style={{
                       bottom: '35px',
-                      left: `${bigTotoroLeft}px`,
+                      left: `${bigGuardianLeft}px`,
                       width: '180px',
                       height: '215px',
                     }}
                   >
-                    <BigTotoro roaring={isBigTotoroRoaring} />
+                    <BigGuardian roaring={isBigGuardianHooting} />
                   </div>
                 )}
 
-                {/* Player Medium Totoro */}
+                {/* Player hedgehog */}
                 {stage !== 0 && (
                   <div
                     className="absolute transition-all duration-700"
                     style={{
                       bottom: `${playerBottom}px`,
                       left: `${playerLeft}px`,
-                      width: ability === 'Catbus' ? '150px' : '110px',
+                      width: ability === 'Express' ? '150px' : '110px',
                       height: '135px',
                     }}
                   >
-                    <PlayerMediumTotoro ability={ability} />
+                    <PlayerHero ability={ability} />
                   </div>
                 )}
 
-                {/* Mei (visible in Stage 1, 2, 3) */}
+                {/* Aoi (visible in Stage 1, 2, 3) */}
                 {(stage === 1 || stage === 2 || stage === 3) && (
                   <div
                     className="absolute transition-all duration-700"
@@ -522,11 +522,11 @@ export default function App() {
                       height: '115px',
                     }}
                   >
-                    <MeiCharacter />
+                    <GirlCharacter />
                   </div>
                 )}
 
-                {/* Soot Sprites (Stage 2) */}
+                {/* Fireflies (Stage 2) */}
                 {stage === 2 && (
                   <div
                     className="absolute transition-all duration-700"
@@ -537,7 +537,7 @@ export default function App() {
                       height: '85px',
                     }}
                   >
-                    <SootSprites />
+                    <FireflySprites />
                   </div>
                 )}
 
@@ -603,7 +603,7 @@ export default function App() {
                       disabled={isProcessing}
                       className="px-4 py-3 bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700/80 text-white rounded-xl font-semibold text-sm transition-all duration-150 active:scale-98 shadow hover:border-amber-400 cursor-pointer text-left flex items-center justify-between"
                     >
-                      <span>☂️ 把雨傘借給大龍貓</span>
+                      <span>🍃 把荷葉傘借給呼呼爺爺</span>
                       <ChevronRight className="w-4 h-4 text-emerald-300 shrink-0" />
                     </button>
                     <button
@@ -611,7 +611,7 @@ export default function App() {
                       disabled={isProcessing}
                       className="px-4 py-3 bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700/80 text-white rounded-xl font-semibold text-sm transition-all duration-150 active:scale-98 shadow hover:border-amber-400 cursor-pointer text-left flex items-center justify-between"
                     >
-                      <span>🐱🚌 呼叫貓巴士！</span>
+                      <span>🐿️ 呼叫松鼠快遞！</span>
                       <ChevronRight className="w-4 h-4 text-amber-300 shrink-0" />
                     </button>
                     <button
@@ -628,11 +628,11 @@ export default function App() {
                 {stage === 2 && (
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <button
-                      onClick={() => handleStage2Choice('CATBUS_DASH')}
+                      onClick={() => handleStage2Choice('EXPRESS_DASH')}
                       disabled={isProcessing}
                       className="px-4 py-3 bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700/80 text-white rounded-xl font-semibold text-sm transition-all duration-150 active:scale-98 shadow hover:border-amber-400 cursor-pointer text-left flex items-center justify-between"
                     >
-                      <span>💨 貓巴士極速無敵衝撞</span>
+                      <span>💨 松鼠快遞滑翔飛越</span>
                       <ChevronRight className="w-4 h-4 text-amber-300 shrink-0" />
                     </button>
                     <button
@@ -640,7 +640,7 @@ export default function App() {
                       disabled={isProcessing}
                       className="px-4 py-3 bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700/80 text-white rounded-xl font-semibold text-sm transition-all duration-150 active:scale-98 shadow hover:border-amber-400 cursor-pointer text-left flex items-center justify-between"
                     >
-                      <span>🌀 踩旋轉陀螺高空飛越</span>
+                      <span>🍁 抓著楓種高空飛越</span>
                       <ChevronRight className="w-4 h-4 text-emerald-300 shrink-0" />
                     </button>
                     <button
@@ -661,7 +661,7 @@ export default function App() {
                       disabled={isProcessing}
                       className="px-4 py-3 bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700/80 text-white rounded-xl font-semibold text-sm transition-all duration-150 active:scale-98 shadow hover:border-amber-400 cursor-pointer text-left flex items-center justify-between"
                     >
-                      <span>☂️ 撐開黑色雨傘抵擋風暴</span>
+                      <span>🍃 撐開荷葉傘抵擋風暴</span>
                       <ChevronRight className="w-4 h-4 text-emerald-300 shrink-0" />
                     </button>
                     <button
@@ -669,7 +669,7 @@ export default function App() {
                       disabled={isProcessing}
                       className="px-4 py-3 bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-700/80 text-white rounded-xl font-semibold text-sm transition-all duration-150 active:scale-98 shadow hover:border-amber-400 cursor-pointer text-left flex items-center justify-between"
                     >
-                      <span>🌀 踩陀螺衝進風暴對抗</span>
+                      <span>🍁 乘楓種衝進風暴對抗</span>
                       <ChevronRight className="w-4 h-4 text-amber-300 shrink-0" />
                     </button>
                     <button
@@ -688,7 +688,7 @@ export default function App() {
                     <div className="flex-1 min-w-[240px] p-3 bg-emerald-950/60 border border-emerald-700/70 rounded-xl">
                       <div className="text-xs text-stone-300">冒險榮譽稱號:</div>
                       <div className="text-lg font-black text-amber-300">
-                        【森林特級龍貓巡林官】 🌰✨
+                        【森林特級刺蝟巡林官】 🌰✨
                       </div>
                       <div className="text-xs text-emerald-300 mt-0.5">
                         最終累積橡實: <span className="font-bold text-white">{acorns}</span> 顆
@@ -748,7 +748,7 @@ export default function App() {
       {/* Footer */}
       <footer className="py-4 border-t border-stone-900 bg-stone-950/80 text-center text-xs text-stone-400">
         <p>
-          吉卜力經典主題《となりのトトロ》純代碼 8-bit 電子樂冒險尋寶記 · 雙聲道音頻晶片合成
+          原創 8-bit 森林冒險尋寶記 · 雙聲道音頻晶片合成
         </p>
       </footer>
     </div>

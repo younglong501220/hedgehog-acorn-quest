@@ -1,6 +1,6 @@
 import React from 'react';
 import { X, BookOpen, Award, CheckCircle2, Circle } from 'lucide-react';
-import { BigTotoro, PlayerMediumTotoro, MeiCharacter, SootSprites } from './CharacterSprites';
+import { BigGuardian, PlayerHero, GirlCharacter, FireflySprites } from './CharacterSprites';
 
 interface BestiaryModalProps {
   isOpen: boolean;
@@ -20,51 +20,51 @@ export const BestiaryModal: React.FC<BestiaryModalProps> = ({
   const characters = [
     {
       id: 'Normal',
-      name: '中龍貓 (普通形態)',
-      desc: '一身藍色毛皮，背著沉甸甸的橡實布袋，生性害羞又好奇。',
-      render: <PlayerMediumTotoro ability="Normal" />,
+      name: '刺蝟栗栗 (普通形態)',
+      desc: '一身褐色刺毛，背著沉甸甸的橡實布袋，生性害羞又好奇。',
+      render: <PlayerHero ability="Normal" />,
       unlocked: true,
     },
     {
       id: 'Umbrella',
-      name: '撐傘龍貓 (雨傘形態)',
-      desc: '借給大龍貓雨傘後獲得的特別裝備，能抵擋傾盆暴雨與魔王強風！',
-      render: <PlayerMediumTotoro ability="Umbrella" />,
+      name: '荷葉傘栗栗 (雨傘形態)',
+      desc: '把荷葉傘借給呼呼爺爺後獲得的特別裝備，能抵擋傾盆暴雨與魔王強風！',
+      render: <PlayerHero ability="Umbrella" />,
       unlocked: unlockedForms.includes('Umbrella'),
     },
     {
       id: 'Fly',
-      name: '陀螺飛行龍貓 (飛行形態)',
-      desc: '踩著高速旋轉的紅黃木陀螺，御風而行，能輕鬆越過灰塵精靈陷阱。',
-      render: <PlayerMediumTotoro ability="Fly" />,
+      name: '楓種飛行栗栗 (飛行形態)',
+      desc: '抓著高速旋轉的楓樹種子，御風而行，能輕鬆越過松脂陷阱。',
+      render: <PlayerHero ability="Fly" />,
       unlocked: unlockedForms.includes('Fly'),
     },
     {
-      id: 'Catbus',
-      name: '貓巴士奔馳 (無敵形態)',
-      desc: '十二隻腳的大型貓咪公車，眼射強光，目的地牌轉動為「塚森」，所向披靡！',
-      render: <PlayerMediumTotoro ability="Catbus" />,
-      unlocked: unlockedForms.includes('Catbus'),
+      id: 'Express',
+      name: '松鼠快遞 (無敵形態)',
+      desc: '展開飛膜的大鼯鼠載著栗栗從樹梢一路滑翔，什麼障礙都能飛越！',
+      render: <PlayerHero ability="Express" />,
+      unlocked: unlockedForms.includes('Express'),
     },
     {
-      id: 'BigTotoro',
-      name: '大龍貓 (トトロ)',
-      desc: '生活在大樟樹深處的千年森林守護神，最喜歡雨滴落在傘面清脆的啪嗒聲與大吼。',
-      render: <BigTotoro roaring={false} />,
+      id: 'BigGuardian',
+      name: '貓頭鷹呼呼爺爺 (Grandpa Hoo)',
+      desc: '住在大橡樹頂端的千年森林守護者，最喜歡雨後的月光與熱騰騰的橡實湯。',
+      render: <BigGuardian roaring={false} />,
       unlocked: true,
     },
     {
-      id: 'Mei',
-      name: '草壁小梅 (Mei)',
-      desc: '充滿活力與勇氣的四歲小女孩，一路追著小龍貓滾入大樟樹洞穴中。',
-      render: <MeiCharacter />,
+      id: 'Aoi',
+      name: '小葵 (Aoi)',
+      desc: '住在森林小屋、戴著漁夫帽的好奇女孩，一路跟著栗栗走進大橡樹洞穴中。',
+      render: <GirlCharacter />,
       unlocked: true,
     },
     {
-      id: 'SootSprites',
-      name: '小黑炭 (灰塵精靈 / ススワタリ)',
-      desc: '躲在無人老屋與樹洞暗處的黑色毛球精靈，受到陽光驚嚇就會迅速逃跑。',
-      render: <SootSprites />,
+      id: 'FireflySprites',
+      name: '螢火蟲 (Fireflies)',
+      desc: '在大橡樹洞裡提著小燈籠帶路的螢火蟲，會幫你照亮避開松脂沼的小路。',
+      render: <FireflySprites />,
       unlocked: true,
     },
   ];
@@ -73,19 +73,19 @@ export const BestiaryModal: React.FC<BestiaryModalProps> = ({
     {
       id: 'rain_favor',
       title: '雨夜善意',
-      desc: '在稲荷前公車站將雨傘分享給大龍貓',
+      desc: '在蘑菇橋邊把荷葉傘分享給呼呼爺爺',
       done: unlockedForms.includes('Umbrella'),
     },
     {
-      id: 'catbus_dash',
-      title: '貓巴士疾行',
-      desc: '呼叫並搭乘貓巴士衝刺前進',
-      done: unlockedForms.includes('Catbus'),
+      id: 'express_dash',
+      title: '松鼠快遞滑翔',
+      desc: '呼叫並搭乘松鼠快遞滑翔前進',
+      done: unlockedForms.includes('Express'),
     },
     {
       id: 'top_flight',
       title: '踏風而行',
-      desc: '解鎖陀螺高空飛行形態',
+      desc: '解鎖楓種高空飛行形態',
       done: unlockedForms.includes('Fly'),
     },
     {
@@ -107,7 +107,7 @@ export const BestiaryModal: React.FC<BestiaryModalProps> = ({
             </div>
             <div>
               <h2 className="text-lg font-bold text-amber-300">森林圖鑑與探險成就</h2>
-              <p className="text-xs text-stone-400">大樟樹的神秘精靈與變身形態收錄</p>
+              <p className="text-xs text-stone-400">大橡樹的森林夥伴與變身形態收錄</p>
             </div>
           </div>
           <button
