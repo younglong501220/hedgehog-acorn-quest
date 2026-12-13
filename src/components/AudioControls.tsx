@@ -124,7 +124,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 bg-emerald-950/80 border border-emerald-800/60 rounded-xl text-emerald-100 shadow-inner backdrop-blur-sm">
+    <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 bg-emerald-950/80 border border-emerald-800/60 rounded-xl text-emerald-100 shadow-inner backdrop-blur-sm">
       {/* Left: Play button & Track Title */}
       <div className="flex items-center gap-3 min-w-[200px]">
         <button
@@ -160,7 +160,7 @@ export const AudioControls: React.FC<AudioControlsProps> = ({ onOpenSoundboard }
       {/* Right Controls: Tempo, Volume, Soundboard trigger */}
       <div className="flex items-center gap-3">
         {/* Tempo Segmented Control */}
-        <div className="flex items-center p-0.5 bg-emerald-900/60 rounded-md border border-emerald-800/70 text-xs">
+        <div className="hidden sm:flex items-center p-0.5 bg-emerald-900/60 rounded-md border border-emerald-800/70 text-xs">
           <button
             onClick={() => handleTempoChange(0.85)}
             className={`px-2 py-1 rounded transition-colors cursor-pointer ${

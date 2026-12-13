@@ -472,7 +472,7 @@ export default function App() {
             </div>
 
             {/* Stage Visual Viewport (Height 380px) */}
-            <div className="relative w-full h-[360px] sm:h-[400px] overflow-hidden bg-stone-950">
+            <div className="relative w-full h-[250px] sm:h-[400px] overflow-hidden bg-stone-950">
               {/* Backgrounds */}
               <BusStopBackground active={stage === 1} />
               <CamphorTreeBackground active={stage === 2} />
