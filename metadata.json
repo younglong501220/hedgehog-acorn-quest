@@ -1,6 +1,0 @@
-{
-  "name": "刺蝟栗栗與大橡樹的橡實尋寶記",
-  "description": "原創 8-bit 森林冒險尋寶遊戲：蘑菇橋避雨、大橡樹洞、月光祈福舞與松鼠快遞的奇幻旅程。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
